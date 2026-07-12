@@ -1,0 +1,41 @@
+[project]
+name = "agent-memory"
+version = "0.1.0"
+description = "Long-term memory for LLM agents: episodic / semantic / procedural stores, vector-search retrieval, and the five memory operations exposed as agent-callable tools (memory-as-tools)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Roshan Singh" }]
+keywords = ["agent", "memory", "agentic", "llm", "groq", "genai", "episodic", "semantic"]
+
+# Core runtime deps — kept minimal. The library runs on these alone; retrieval
+# and memory writes work with NO API key via the zero-dep hashing embedder.
+dependencies = [
+    "python-dotenv>=1.1.0",
+    "groq>=0.33.0",
+    "httpx>=0.28.0",
+]
+
+[project.optional-dependencies]
+# Real semantic embeddings (local, no paid API). Install: uv sync --extra embeddings
+embeddings = [
+    "sentence-transformers>=5.0.0",
+    "numpy>=2.1.0",
+]
+dev = [
+    "pytest>=9.0.0",
+]
+
+[project.scripts]
+agent-memory-demo = "demo:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["agentmemory"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

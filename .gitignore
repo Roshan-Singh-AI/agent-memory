@@ -1,0 +1,28 @@
+# --- Secrets: NEVER commit these ---
+.env
+.env.*
+!.env.example
+
+# --- Persisted memory dumps (the store's JSON files) ---
+*.json
+demo_memory.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- uv / virtualenv ---
+.venv/
+venv/
+uv.lock
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
